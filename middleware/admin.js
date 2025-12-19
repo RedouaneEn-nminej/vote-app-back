@@ -1,8 +1,10 @@
 export const isAdmin = (req, res, next) => {
-    const role = req.headers.role;
+    if (!req.user) {
+        return res.status(401).json({ message: "Unauthorized" });
+    }
 
-    if (role !== 'admin') {
-        return res.status(403).json({ message: 'Access Denied: admins only' });
+    if (req.user.role !== 'admin') {
+        return res.status(403).json({ message: "Access denied: admin only" });
     }
 
     next();
